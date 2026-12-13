@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8" />
+    <title>Kvadrat Tənlik</title>
+    <style>
+        
+        .equation {display: flex;; align-items: center;width: fit-content; margin: 50px auto 0 auto ;}
+        input {width: 40px;height: 20px;font-size: 20px;text-align: center;}
+        button {background-color: #ccc ;border: none;font-size: 20px;border-radius: 5px;cursor: pointer;margin: 5px;}
+        span{font-size: 30px;}
+        #netice {color: red;margin-top: 20px;line-height: 1.5;text-align: center;}
+    </style>
+</head>
+<body>
+
+    <div class="equation">
+        <input type="number" id="a" />
+        <span>x² +</span>
+        <input type="number" id="b" />
+        <span>x +</span>
+        <input type="number" id="c" />
+        <button onclick="hellEt()">=</button>
+        <span>0</span>
+    </div>
+
+    <div id="netice"></div>
+
+    <script>
+        function hellEt() {
+    let a = Number(document.getElementById("a").value);
+    let b = Number(document.getElementById("b").value);
+    let c = Number(document.getElementById("c").value);
+    let netice = document.getElementById("netice");
+
+    let d = b * b - 4 * a * c;
+
+    if (d > 0) {
+        let x1 = (-b + Math.sqrt(d)) / (2 * a);
+        let x2 = (-b - Math.sqrt(d)) / (2 * a);
+        netice.innerHTML = "x1 = " + x1 + "<br>x2 = " + x2;
+    } else if (d == 0) {
+        let x = -b / (2 * a);
+        netice.innerHTML = "x1 = " + x + "<br>x2 = " + x;
+    } else {
+        netice.innerHTML = "kökü yoxdur";
+    }
+}
+    </script>
+
+</body>
+</html>
